@@ -1,0 +1,1103 @@
+/* pages.css: styles that belong to one page only. */
+
+/* ---------- Home: hero ---------- */
+
+.hero {
+  --focus: var(--mango);
+  background: var(--adire) var(--indigo);
+  color: var(--white);
+}
+
+.hero-row {
+  display: grid;
+  gap: 1rem;
+  padding-block: 2rem;
+}
+
+.hero-text {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.hero-text p {
+  max-width: 34ch;
+  font-size: 1.2rem;
+}
+
+/* The normal indigo edge would vanish against the indigo hero */
+.hero .button {
+  padding-inline: 2.25rem;
+  border-color: var(--white);
+  box-shadow: 0 5px 0 var(--white);
+  font-size: 1.3rem;
+}
+
+.hero .button:active {
+  box-shadow: 0 1px 0 var(--white);
+}
+
+.hero-art {
+  width: min(100%, 17rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+  .hero-row {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    padding-block: 2.5rem;
+  }
+
+  .hero-art {
+    width: min(100%, 24rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-spark {
+    animation: sway 5s ease-in-out infinite;
+    transform-origin: 180px 215px;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* ---------- Home: the three big choices ---------- */
+
+.choices {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  position: relative; /* the link below stretches to fill this box */
+  height: 100%;
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--choice-colour);
+  color: var(--white);
+}
+
+.choice-learn {
+  --choice-colour: var(--green);
+}
+
+.choice-create {
+  --choice-colour: var(--pepper);
+}
+
+.choice-stories {
+  --choice-colour: var(--zobo);
+}
+
+.choice svg {
+  width: 100%;
+  height: auto;
+}
+
+.choice h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.6rem;
+}
+
+.choice a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+/* Show focus around the whole card, because the whole card is the link */
+.choice a:focus-visible {
+  outline: none;
+}
+
+.choice a:focus-visible::after {
+  outline: 4px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+@media (min-width: 700px) {
+  .choices {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .choice {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 1.5rem;
+  }
+
+  .choice svg {
+    width: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choice svg {
+    transition: transform 0.25s ease;
+  }
+
+  .choice:hover svg {
+    transform: rotate(-4deg) scale(1.05);
+  }
+}
+
+/* ---------- Home: activity of the day ---------- */
+
+.daily {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.daily-emoji {
+  width: 7rem;
+  height: 7rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sky); /* yellow emoji would disappear on mango */
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.daily-text {
+  display: grid;
+  gap: 1rem;
+}
+
+.daily-text ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.daily-text li {
+  padding-left: 0.25rem;
+}
+
+.daily-text li + li {
+  margin-top: 0.4rem;
+}
+
+.daily-text li::marker {
+  font-weight: 700;
+}
+
+#daily-message {
+  font-weight: 700;
+}
+
+/* Keeps an empty message from leaving a gap, without removing the live region */
+#daily-message:empty {
+  margin-top: -1rem;
+}
+
+@media (min-width: 700px) {
+  .daily {
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .daily-emoji {
+    width: 10rem;
+    height: 10rem;
+    font-size: 5rem;
+  }
+}
+
+.grown-ups {
+  padding-bottom: 2.5rem;
+}
+
+.grown-ups h2 {
+  margin-bottom: 0.5rem;
+}
+
+.grown-ups a {
+  font-weight: 700;
+}
+
+/* ---------- Learn: choosing a level and a game ---------- */
+
+.levels {
+  min-width: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.levels legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.game-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-card {
+  position: relative; /* the link stretches to fill this box */
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.game-card h3 {
+  margin-bottom: 0.25rem;
+}
+
+.game-card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.game-card a:focus-visible {
+  outline: none;
+}
+
+.game-card a:focus-visible::after {
+  outline: 4px solid var(--focus);
+  outline-offset: 5px;
+}
+
+@media (min-width: 700px) {
+  .game-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .game-card {
+    grid-template-columns: 6rem 1fr;
+    padding: 1.5rem;
+  }
+}
+
+/* ---------- Learn: playing a game ---------- */
+
+.game-panel {
+  max-width: 48rem;
+  padding-block: 0.5rem 2.5rem;
+}
+
+.back-link {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+
+.game-box {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem 1rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.game-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.game-top h2 {
+  font-size: 1.3rem;
+  color: var(--green);
+}
+
+#game-counter {
+  font-weight: 700;
+}
+
+#game-stage {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* Headings receive focus from code, not from the Tab key, so they need no outline */
+.step-heading:focus {
+  outline: none;
+}
+
+.question-picture {
+  max-width: none;
+  font-size: 1.8rem;
+  line-height: 1.4;
+}
+
+.answers {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.answer {
+  min-height: 56px;
+  padding: 0.6rem 1.25rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sky);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer:hover,
+.tile:hover,
+.memory-card:hover {
+  text-decoration: underline;
+}
+
+.answer[aria-disabled="true"] {
+  text-decoration: none;
+  cursor: default;
+}
+
+.answer[data-state="tried"] {
+  border-color: var(--pepper);
+  border-style: dashed;
+  background: var(--white);
+  color: var(--pepper);
+}
+
+.answer[data-state="right"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+#game-actions:empty {
+  display: none;
+}
+
+.finish-star {
+  width: 5rem;
+  height: 5rem;
+  display: grid;
+  place-items: center;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--mango);
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+@media (min-width: 560px) {
+  .game-box {
+    padding: 2rem;
+  }
+
+  .answers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .finish-star {
+    animation: pop 0.5s ease-out;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+}
+
+/* Word Builder */
+
+.word-places {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* Equal shares of the row, so even eight letters fit on a small phone */
+.word-place {
+  flex: 1 1 0;
+  max-width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border-bottom: 5px solid var(--indigo);
+  background: var(--sky);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.word-place.is-fixed {
+  border-bottom-color: var(--green);
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tile {
+  width: 3.25rem;
+  height: 3.25rem;
+  border: var(--border);
+  border-radius: 0.8rem;
+  background: var(--mango);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tile[aria-disabled="true"] {
+  border-style: dashed;
+  background: var(--white);
+  color: var(--indigo-soft);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* Memory Match */
+
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.memory-board[data-level="8-9"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.memory-card {
+  min-width: 0;
+  height: 4.5rem;
+  padding: 0;
+  border: var(--border);
+  border-radius: 0.8rem;
+  background: var(--white);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.memory-card.is-picture {
+  font-size: 1.8rem;
+}
+
+.memory-card[data-state="down"] {
+  background: var(--indigo);
+  color: var(--white);
+  font-size: 1.5rem;
+}
+
+.memory-card[data-state="matched"] {
+  border-color: var(--green);
+  border-style: double;
+  border-width: 5px;
+  text-decoration: none;
+  cursor: default;
+}
+
+@media (min-width: 560px) {
+  .memory-board[data-level="8-9"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .memory-card {
+    height: 6rem;
+    font-size: 1.3rem;
+  }
+
+  .memory-card.is-picture {
+    font-size: 3rem;
+  }
+}
+
+/* Very small phones: keep long words such as "elephant" inside their cards */
+@media (max-width: 359.98px) {
+  .game-box {
+    padding-inline: 0.6rem;
+  }
+
+  .memory-board {
+    gap: 0.35rem;
+  }
+
+  .memory-card {
+    font-size: 0.95rem;
+  }
+
+  .memory-card.is-picture {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Create: choosing a tool ---------- */
+
+.tool-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.tool-nav a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 1.1rem;
+  border: 3px solid var(--white);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tool-nav a:hover {
+  text-decoration: underline;
+}
+
+.tool-nav a[aria-current] {
+  background: var(--white);
+  color: var(--indigo);
+}
+
+.tool-nav a[aria-current]::before {
+  content: "✓";
+  margin-right: 0.4rem;
+}
+
+/* ---------- Create: layout shared by the tools ---------- */
+
+.studio {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.75rem 2.5rem;
+}
+
+.studio-row,
+.studio-main,
+.studio-tools {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.choices-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices-group legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .studio-row {
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+/* ---------- Create: Draw ---------- */
+
+.paper {
+  position: relative;
+  border: var(--border);
+  background: var(--white);
+}
+
+#canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+  touch-action: none; /* a finger on the paper draws and does not scroll the page */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Shows where keyboard drawing will happen */
+#draw-cursor {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 4px solid var(--indigo);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--white), inset 0 0 0 3px var(--white);
+  pointer-events: none;
+}
+
+#draw-cursor.is-down {
+  border-style: dotted;
+  border-color: var(--pepper);
+}
+
+.help summary,
+.saved-story summary {
+  min-height: 48px;
+  padding-block: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.other-way {
+  padding-top: 1.25rem;
+  border-top: var(--border);
+}
+
+.other-way h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.2rem;
+}
+
+/* ---------- Create: Pattern Maker ---------- */
+
+#pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border: var(--border);
+  background: var(--white);
+}
+
+.square {
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--indigo-soft);
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.square:focus-visible {
+  position: relative; /* lifts the outline above the squares next to it */
+  z-index: 1;
+  outline-offset: 0;
+  box-shadow: 0 0 0 8px var(--white);
+}
+
+.square span {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.shape-circle {
+  border-radius: 50%;
+}
+
+.shape-triangle {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.shape-diamond {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.square .is-upside-down {
+  transform: scaleY(-1);
+}
+
+#cloth {
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  border: var(--border);
+}
+
+/* ---------- Create: Story Starter ---------- */
+
+#panel-story {
+  max-width: 48rem;
+}
+
+.story-idea {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--adire) var(--zobo);
+  color: var(--white);
+}
+
+#story-starter {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.story-writing {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.story-writing label {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+#story-text {
+  width: 100%;
+  padding: 1rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--indigo);
+  font: inherit;
+  font-size: 1.1rem;
+  resize: vertical;
+}
+
+#saved-title:focus {
+  outline: none;
+}
+
+.saved-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-story {
+  padding: 0.25rem 1.25rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.saved-story[open] {
+  padding-bottom: 1.25rem;
+}
+
+.saved-story summary,
+.saved-story p {
+  overflow-wrap: anywhere; /* a very long made-up word must not stretch the page */
+}
+
+.saved-story p {
+  margin-bottom: 1rem;
+}
+
+.saved-starter {
+  color: var(--indigo-soft);
+  font-weight: 600;
+}
+
+.saved-text {
+  white-space: pre-wrap; /* keeps the child's own line breaks */
+}
+
+/* ---------- Stories ---------- */
+
+.story-picture {
+  width: 4.5rem;
+  height: 4.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sky);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.story-done {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.reader {
+  max-width: 46rem;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  padding-block: 0.5rem 2.5rem;
+}
+
+.reader > * {
+  min-width: 0;
+}
+
+.reader-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.reader-top .story-picture {
+  flex: none;
+  background: var(--white);
+}
+
+#reader-title {
+  font-size: clamp(1.8rem, 1.4rem + 2vw, 2.75rem);
+}
+
+#reader-title:focus {
+  outline: none;
+}
+
+.reader-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1.25rem 2rem;
+}
+
+.reader .message {
+  width: 100%;
+  background: var(--white);
+}
+
+#reader-text {
+  display: grid;
+  gap: 1.1em;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+#reader-text[data-size="Large"] {
+  font-size: 1.45rem;
+}
+
+#reader-text[data-size="Extra large"] {
+  font-size: 1.8rem;
+  line-height: 1.55;
+}
+
+#reader-text p {
+  max-width: 38em;
+  padding-left: 0.8rem;
+  border-left: 6px solid transparent;
+  overflow-wrap: break-word;
+}
+
+/* Follows the voice. The bar means it does not depend on colour alone. */
+#reader-text .is-spoken {
+  border-left-color: var(--zobo);
+  background: var(--white);
+}
+
+.reader-after {
+  width: 100%;
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.75rem;
+  border-top: var(--border);
+}
+
+#reader-questions,
+.reader-question,
+#reader-ending {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+#reader-questions {
+  gap: 2.25rem;
+}
+
+.reader-question,
+.reader-question .answers {
+  width: 100%;
+}
+
+.reader .answer:not([data-state]) {
+  background: var(--white);
+}
+
+/* ---------- My stars ---------- */
+
+.star-total {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.big-star {
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background: var(--mango);
+  color: var(--indigo);
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+#badge-count {
+  margin-top: 0.5rem;
+}
+
+.badge-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 3px dashed var(--indigo-soft);
+  border-radius: var(--radius);
+}
+
+.badge.is-earned {
+  border: var(--border);
+  background: var(--white);
+}
+
+.badge-picture {
+  width: 4.5rem;
+  height: 4.5rem;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--indigo-soft);
+  border-radius: 50%;
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: grayscale(1);
+}
+
+.is-earned .badge-picture {
+  border: var(--border);
+  background: var(--sky);
+  filter: none;
+}
+
+.badge h3 {
+  margin-bottom: 0.2rem;
+  font-size: 1.25rem;
+}
+
+.badge-state {
+  font-weight: 700;
+}
+
+.is-earned .badge-state {
+  color: var(--green);
+}
+
+.start-again {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 2.5rem;
+}
+
+.start-again .message {
+  background: var(--white);
+}
+
+@media (min-width: 700px) {
+  .badge-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Parents and teachers ---------- */
+
+.info {
+  display: grid;
+  gap: 2.75rem;
+}
+
+.info section {
+  display: grid;
+  gap: 1rem;
+}
+
+.info ul {
+  max-width: 62ch;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.info dl {
+  display: grid;
+  gap: 1rem 2.5rem;
+  margin: 0;
+}
+
+.info dt {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.info dd {
+  max-width: 55ch;
+  margin: 0;
+}
+
+@media (min-width: 800px) {
+  .info dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}

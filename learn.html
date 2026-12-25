@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn | BrightSpark Kids</title>
+  <meta name="description" content="Learning games for children aged 5 to 12.">
+  <meta name="theme-color" content="#1e2a5e">
+  <!-- The icon is written here as SVG, so there is no extra file to load -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23ffb92e' stroke='%231e2a5e' stroke-width='2'%3E%3Crect x='8' y='8' width='24' height='24' rx='5'/%3E%3Crect x='8' y='8' width='24' height='24' rx='5' transform='rotate(45 20 20)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/games.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="#ffb92e" stroke="#1e2a5e" stroke-width="5">
+            <rect x="9" y="9" width="22" height="22" rx="5"/>
+            <rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)"/>
+          </g>
+          <g fill="#ffb92e">
+            <rect x="9" y="9" width="22" height="22" rx="5"/>
+            <rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)"/>
+          </g>
+          <circle cx="15.5" cy="18" r="2" fill="#1e2a5e"/>
+          <circle cx="24.5" cy="18" r="2" fill="#1e2a5e"/>
+          <path d="M15 23q5 5 10 0" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span data-site-name>BrightSpark Kids</span>
+      </a>
+      <a class="star-count" href="progress.html">
+        <span aria-hidden="true">★</span>
+        <span data-star-count>0</span>
+        <span class="visually-hidden"><span data-star-word>stars</span>. See my stars and badges</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html" aria-current="page">Learn</a></li>
+          <li><a href="create.html">Create</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="progress.html">My stars</a></li>
+          <li><a href="parents.html">Parents</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- The hash in the address (#maths, #words...) tells games.js which part to show -->
+    <div id="games">
+      <section class="page-band band-learn">
+        <div class="wrap">
+          <h1>Learn</h1>
+          <p>Choose your age, then pick a game. You can change your age at any time.</p>
+          <fieldset class="levels">
+            <legend>My age</legend>
+            <div class="choice-row" id="level-choices"></div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="wrap section" aria-labelledby="games-title">
+        <h2 id="games-title">Pick a game</h2>
+        <noscript><p>The games need JavaScript. Please ask a grown-up to turn it on in this browser.</p></noscript>
+        <ul class="game-list">
+          <li class="game-card">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="4" y="4" width="72" height="72" rx="18" fill="#ffb92e"/>
+              <path d="M26 16 V36 M16 26 H36 M46 26 H64 M18 48 L34 64 M34 48 L18 64 M46 52 H64 M46 62 H64" stroke="#1e2a5e" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h3><a href="#maths">Maths Quest</a></h3>
+              <p>Solve five number puzzles.</p>
+            </div>
+          </li>
+          <li class="game-card">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="4" y="4" width="72" height="72" rx="18" fill="#b93a1b"/>
+              <g fill="#ffffff">
+                <rect x="12" y="14" width="26" height="26" rx="6"/>
+                <rect x="42" y="14" width="26" height="26" rx="6"/>
+                <rect x="27" y="44" width="26" height="26" rx="6"/>
+              </g>
+              <path d="M19 34 L25 20 L31 34 M21.500 29 H28.500 M50 20 V34 H55 Q60 34 60 30.500 Q60 27 55 27 H50 H54 Q58.500 27 58.500 23.500 Q58.500 20 54 20 Z M46 53 Q40 47 35.500 53 Q33 58 36.500 62 Q41 66 46 61" fill="none" stroke="#1e2a5e" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <h3><a href="#words">Word Builder</a></h3>
+              <p>Read the clue and spell four words.</p>
+            </div>
+          </li>
+          <li class="game-card">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="4" y="4" width="72" height="72" rx="18" fill="#0b7348"/>
+              <g stroke="#1e2a5e" stroke-width="3">
+                <rect x="14" y="20" width="26" height="38" rx="6" fill="#ffffff" transform="rotate(-8 27 39)"/>
+                <rect x="41" y="22" width="26" height="38" rx="6" fill="#ffffff" transform="rotate(8 54 41)"/>
+              </g>
+              <circle cx="27" cy="39" r="7" fill="#ffb92e"/>
+              <circle cx="54" cy="41" r="7" fill="#ffb92e"/>
+            </svg>
+            <div>
+              <h3><a href="#memory">Memory Match</a></h3>
+              <p>Turn over the cards and find the pairs.</p>
+            </div>
+          </li>
+          <li class="game-card">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <rect x="4" y="4" width="72" height="72" rx="18" fill="#8f1d52"/>
+              <path d="M28 30 Q28 18 40 18 Q53 18 53 30 Q53 38 40 43 V48" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="40" cy="61" r="5" fill="#ffffff"/>
+            </svg>
+            <div>
+              <h3><a href="#quiz">Quick Quiz</a></h3>
+              <p>Five questions about nature, science and the world.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="wrap game-panel" id="game-panel" aria-labelledby="game-title" hidden>
+      <!-- Gives this screen a main heading for screen readers, as the one above is hidden during a game -->
+      <h1 class="visually-hidden">Learning game</h1>
+      <a class="back-link" href="#games"><span aria-hidden="true">←</span> All games</a>
+      <div class="game-box">
+        <div class="game-top">
+          <h2 id="game-title">Game</h2>
+          <p id="game-counter"></p>
+        </div>
+        <div id="game-stage"></div>
+        <!-- This stays on the page all the time, so screen readers notice when its words change -->
+        <p class="message" id="game-message" role="status"></p>
+        <div class="button-row" id="game-actions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>No sign-up and no ads. Your stars stay on this device.</p>
+      <a href="parents.html">Parents and teachers</a>
+    </div>
+  </footer>
+</body>
+</html>

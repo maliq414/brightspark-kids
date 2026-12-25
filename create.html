@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create | BrightSpark Kids</title>
+  <meta name="description" content="Drawing, patterns and story starters for children.">
+  <meta name="theme-color" content="#1e2a5e">
+  <!-- The icon is written here as SVG, so there is no extra file to load -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23ffb92e' stroke='%231e2a5e' stroke-width='2'%3E%3Crect x='8' y='8' width='24' height='24' rx='5'/%3E%3Crect x='8' y='8' width='24' height='24' rx='5' transform='rotate(45 20 20)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/studio.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="#ffb92e" stroke="#1e2a5e" stroke-width="5">
+            <rect x="9" y="9" width="22" height="22" rx="5"/>
+            <rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)"/>
+          </g>
+          <g fill="#ffb92e">
+            <rect x="9" y="9" width="22" height="22" rx="5"/>
+            <rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)"/>
+          </g>
+          <circle cx="15.5" cy="18" r="2" fill="#1e2a5e"/>
+          <circle cx="24.5" cy="18" r="2" fill="#1e2a5e"/>
+          <path d="M15 23q5 5 10 0" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span data-site-name>BrightSpark Kids</span>
+      </a>
+      <a class="star-count" href="progress.html">
+        <span aria-hidden="true">★</span>
+        <span data-star-count>0</span>
+        <span class="visually-hidden"><span data-star-word>stars</span>. See my stars and badges</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="create.html" aria-current="page">Create</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="progress.html">My stars</a></li>
+          <li><a href="parents.html">Parents</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-band band-create">
+      <div class="wrap">
+        <h1>Create</h1>
+        <p>Make a picture, a pattern or a story. It is yours, so there is no wrong way to do it.</p>
+        <nav class="tool-nav" aria-label="Creative tools">
+          <a href="#draw" aria-current="true">Draw</a>
+          <a href="#pattern">Pattern Maker</a>
+          <a href="#story">Story Starter</a>
+        </nav>
+      </div>
+    </section>
+
+    <noscript><p class="wrap section">These tools need JavaScript. Please ask a grown-up to turn it on in this browser.</p></noscript>
+
+    <section class="wrap studio" id="panel-draw" aria-labelledby="draw-title">
+      <h2 id="draw-title">Draw a picture</h2>
+      <div class="studio-row">
+        <div class="studio-main">
+          <div class="paper">
+            <canvas id="canvas" width="900" height="900" tabindex="0" role="application" aria-label="Drawing paper" aria-describedby="draw-keys"></canvas>
+            <span id="draw-cursor" aria-hidden="true" hidden></span>
+          </div>
+          <p class="message" id="draw-message" role="status"></p>
+          <div class="button-row">
+            <button class="button" id="draw-undo" type="button">Undo</button>
+            <button class="button" id="draw-clear" type="button">Clear</button>
+            <button class="button button-main" id="draw-save" type="button">Save my picture</button>
+          </div>
+          <p>Your picture goes when you leave this page, so save it first.</p>
+        </div>
+
+        <div class="studio-tools">
+          <fieldset class="choices-group">
+            <legend>Colour: <span id="draw-colour-name"></span></legend>
+            <div class="choice-row" id="draw-colours"></div>
+          </fieldset>
+          <fieldset class="choices-group">
+            <legend>Tool</legend>
+            <div class="choice-row" id="draw-tools"></div>
+          </fieldset>
+          <fieldset class="choices-group" id="stamp-choices" hidden>
+            <legend>Stamp</legend>
+            <div class="choice-row" id="draw-stamps"></div>
+          </fieldset>
+          <fieldset class="choices-group">
+            <legend>Size</legend>
+            <div class="choice-row" id="draw-sizes"></div>
+          </fieldset>
+          <details class="help">
+            <summary>Draw with a keyboard</summary>
+            <p id="draw-keys">Move with the arrow keys. Press Space to start drawing or to stamp, and Space again to stop. Hold Shift for small steps.</p>
+          </details>
+          <aside class="other-way" aria-labelledby="other-way-title">
+            <h3 id="other-way-title">Don’t feel like drawing?</h3>
+            <p>Tap squares in <a href="#pattern">Pattern Maker</a> or write with <a href="#story">Story Starter</a>. Both work with a keyboard too.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap studio" id="panel-pattern" aria-labelledby="pattern-title" hidden>
+      <h2 id="pattern-title">Design a cloth pattern</h2>
+      <p>Choose a colour and a shape, then tap the squares. Tap a square again to empty it.</p>
+      <div class="studio-row">
+        <div class="studio-main">
+          <div id="pattern-grid" role="group" aria-label="Pattern squares. Use the arrow keys to move and Space to colour."></div>
+          <p class="message" id="pattern-message" role="status"></p>
+          <div class="button-row">
+            <button class="button" id="pattern-clear" type="button">Clear</button>
+            <button class="button button-main" id="pattern-save" type="button">Save my cloth</button>
+          </div>
+          <p>Your pattern goes when you leave this page, so save it first.</p>
+        </div>
+
+        <div class="studio-tools">
+          <fieldset class="choices-group">
+            <legend>Colour: <span id="pattern-colour-name"></span></legend>
+            <div class="choice-row" id="pattern-colours"></div>
+          </fieldset>
+          <fieldset class="choices-group">
+            <legend>Shape</legend>
+            <div class="choice-row" id="pattern-shapes"></div>
+          </fieldset>
+          <fieldset class="choices-group">
+            <legend>Mirror</legend>
+            <div class="choice-row" id="pattern-mirror"></div>
+          </fieldset>
+          <h3>Your cloth</h3>
+          <canvas id="cloth" width="900" height="900" role="img" aria-label="Your pattern repeated to make a piece of cloth"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap studio" id="panel-story" aria-labelledby="story-title" hidden>
+      <h2 id="story-title">Start a story</h2>
+      <div class="story-idea">
+        <p id="story-starter" aria-live="polite"></p>
+        <button class="button" id="story-new" type="button">Give me a new idea</button>
+      </div>
+      <div class="story-writing">
+        <label for="story-text">What happens next?</label>
+        <textarea id="story-text" rows="9" maxlength="4000" aria-describedby="story-safe"></textarea>
+        <p id="story-safe">Use made-up names. Keep your own full name, school, phone number and address out of your story.</p>
+        <p class="message" id="story-message" role="status"></p>
+        <div class="button-row">
+          <button class="button button-main" id="story-save" type="button">Save my story</button>
+          <button class="button" id="story-empty" type="button">Empty the box</button>
+        </div>
+      </div>
+      <h2 id="saved-title" tabindex="-1">My saved stories</h2>
+      <p>Stories stay on this device. Other people who use it can read them.</p>
+      <p id="no-stories">Nothing here yet. Your first story will appear here.</p>
+      <ul class="saved-list" id="saved-stories"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>No sign-up and no ads. Your stars stay on this device.</p>
+      <a href="parents.html">Parents and teachers</a>
+    </div>
+  </footer>
+</body>
+</html>

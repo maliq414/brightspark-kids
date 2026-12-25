@@ -1,0 +1,564 @@
+/* style.css: design variables, layout and components shared by every page. */
+
+:root {
+  /* Palette, inspired by indigo-dyed adire cloth and market colours */
+  --indigo: #1e2a5e;
+  --indigo-soft: #4a5480;
+  --mango: #ffb92e; /* a fill colour only: too pale to use as text */
+  --green: #0b7348;
+  --pepper: #b93a1b;
+  --zobo: #8f1d52;
+  --sky: #eaf5f6;
+  --white: #ffffff;
+
+  /* Rounded fonts already on the device, so nothing is downloaded */
+  --font-heading: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold",
+    "Trebuchet MS", system-ui, sans-serif;
+  --font-body: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+
+  --radius: 1.25rem;
+  --radius-pill: 999px;
+  --border: 3px solid var(--indigo);
+  --focus: var(--indigo);
+
+  /* Dotted rings, like tied-and-dyed adire circles */
+  --adire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-opacity='.13'%3E%3Ccircle cx='75' cy='75' r='56' stroke-dasharray='0 11'/%3E%3Ccircle cx='75' cy='75' r='38' stroke-dasharray='0 9.95'/%3E%3Ccircle cx='75' cy='75' r='20' stroke-dasharray='0 8.98'/%3E%3Ccircle cx='75' cy='75' r='3'/%3E%3Cpath d='M0 0h.1M150 0h.1M0 150h.1M150 150h.1' stroke-width='14'/%3E%3C/svg%3E");
+}
+
+/* ---------- Basics ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 112.5% makes 1rem 18px, and still grows if someone picks larger text */
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sky);
+  color: var(--indigo);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1.3vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* The main area only receives focus from code or the skip link */
+main:focus {
+  outline: none;
+}
+
+/* Some components set display, which would otherwise beat "hidden" */
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.section {
+  padding-block: 2.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -6rem;
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+  background: var(--white);
+  border-bottom: var(--border);
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+}
+
+.logo {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: anywhere; /* a long new site name wraps instead of overlapping */
+  text-decoration: none;
+}
+
+.logo svg {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.star-count,
+.menu-button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.star-count {
+  background: var(--mango);
+}
+
+.menu-button {
+  background: var(--white);
+  cursor: pointer;
+}
+
+.site-nav {
+  flex-basis: 100%;
+}
+
+.site-nav ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem 0 0.5rem;
+  list-style: none;
+}
+
+.site-nav a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 1rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--sky);
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+/* Small phones: make room for the name, star counter and menu in one row */
+@media (max-width: 419.98px) {
+  .header-row {
+    gap: 0.35rem;
+  }
+
+  .logo {
+    gap: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .logo svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .star-count,
+  .menu-button {
+    padding-inline: 0.6rem;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .logo svg {
+    display: none;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .js .site-nav:not(.is-open) {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .menu-button {
+    display: none;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    padding-block: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .site-nav {
+    flex-basis: auto;
+    order: 1;
+  }
+
+  .star-count {
+    order: 2;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--indigo);
+  box-shadow: 0 5px 0 var(--indigo);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--indigo);
+}
+
+.button-main {
+  background: var(--mango);
+}
+
+.button[aria-disabled="true"] {
+  transform: none;
+  background: var(--sky);
+  box-shadow: none;
+  text-decoration: none;
+  cursor: default;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ---------- Coloured band at the top of a page ---------- */
+
+.page-band {
+  --focus: var(--mango);
+  padding-block: 1.75rem;
+  background: var(--adire) var(--band-colour);
+  color: var(--white);
+}
+
+.page-band h1 {
+  margin-bottom: 0.5rem;
+}
+
+.band-learn {
+  --band-colour: var(--green);
+}
+
+.band-create {
+  --band-colour: var(--pepper);
+}
+
+.band-stories {
+  --band-colour: var(--zobo);
+}
+
+.band-progress,
+.band-parents {
+  --band-colour: var(--indigo);
+}
+
+/* ---------- Choices: radio buttons that look like pills or colour swatches ---------- */
+
+.choice-row {
+  --pill-on: var(--indigo);
+  --pill-on-text: var(--white);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.page-band .choice-row {
+  --pill-on: var(--white);
+  --pill-on-text: var(--indigo);
+}
+
+.pick {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The real radio button covers the pill invisibly, so taps and arrow keys work as normal */
+.pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pick-face {
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 1.1rem;
+  border: 3px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+
+.pick input:checked + .pick-face {
+  background: var(--pill-on);
+  border-color: var(--pill-on);
+  color: var(--pill-on-text);
+}
+
+/* The tick means the choice does not depend on colour alone */
+.pick input:checked + .pick-face::before {
+  content: "✓";
+  margin-right: 0.4rem;
+}
+
+.pick input:focus-visible + .pick-face {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.pick-swatch .pick-face,
+.pick-swatch input:checked + .pick-face {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-color: var(--indigo);
+  background: var(--swatch);
+}
+
+.pick-swatch input:checked + .pick-face::before {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--indigo);
+}
+
+.pick-picture .pick-face {
+  padding: 0 0.7rem;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.pick-picture input:checked + .pick-face::before {
+  font-size: 1rem;
+}
+
+/* ---------- "Are you sure?" box ---------- */
+
+.ask-first {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 3px dashed var(--pepper);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--indigo);
+}
+
+.ask-first p {
+  font-weight: 700;
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+  max-width: none;
+  padding: 0.8rem 1rem;
+  border-left: 8px solid var(--mango);
+  background: var(--sky);
+  font-weight: 600;
+}
+
+/* On the page background, sky blue would not show */
+.studio .message {
+  background: var(--white);
+}
+
+/* Hidden by size, not display, so it stays a live region while it is empty */
+.message:empty {
+  height: 0;
+  margin-top: -1.25rem;
+  padding: 0;
+}
+
+
+.storage-note {
+  max-width: none;
+  padding-block: 0.75rem;
+  background: var(--white);
+  border-bottom: var(--border);
+  text-align: center;
+}
+
+/* "New badge!" note. It stays until it is closed, so nobody has to read fast. */
+.toast {
+  position: fixed;
+  inset: 0.5rem 0.5rem auto;
+  z-index: 5;
+  max-width: 34rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-inline: auto;
+  padding: 0.75rem 1rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--mango);
+  font-weight: 700;
+}
+
+.toast .button {
+  flex: none;
+  min-height: 48px;
+  padding: 0.25rem 1rem;
+  box-shadow: none;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  --focus: var(--mango);
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.footer-row a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- Gentle movement, only for people who have not turned it off ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+}

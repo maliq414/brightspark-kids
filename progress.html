@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My stars | BrightSpark Kids</title>
+  <meta name="description" content="Stars and badges earned on this device.">
+  <meta name="theme-color" content="#1e2a5e">
+  <!-- The icon is written here as SVG, so there is no extra file to load -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23ffb92e' stroke='%231e2a5e' stroke-width='2'%3E%3Crect x='8' y='8' width='24' height='24' rx='5'/%3E%3Crect x='8' y='8' width='24' height='24' rx='5' transform='rotate(45 20 20)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/progress.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="#ffb92e" stroke="#1e2a5e" stroke-width="5">
+            <rect x="9" y="9" width="22" height="22" rx="5"/>
+            <rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)"/>
+          </g>
+          <g fill="#ffb92e">
+            <rect x="9" y="9" width="22" height="22" rx="5"/>
+            <rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)"/>
+          </g>
+          <circle cx="15.5" cy="18" r="2" fill="#1e2a5e"/>
+          <circle cx="24.5" cy="18" r="2" fill="#1e2a5e"/>
+          <path d="M15 23q5 5 10 0" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span data-site-name>BrightSpark Kids</span>
+      </a>
+      <a class="star-count" href="progress.html">
+        <span aria-hidden="true">★</span>
+        <span data-star-count>0</span>
+        <span class="visually-hidden"><span data-star-word>stars</span>. See my stars and badges</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="create.html">Create</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="progress.html" aria-current="page">My stars</a></li>
+          <li><a href="parents.html">Parents</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-band band-progress">
+      <div class="wrap star-total">
+        <p class="big-star" aria-hidden="true">★</p>
+        <div>
+          <h1>My stars: <span data-star-count>0</span></h1>
+          <p id="star-cheer">You earn a star each time you finish something.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="badges-title">
+      <h2 id="badges-title">My badges</h2>
+      <p id="badge-count"></p>
+      <noscript><p>This page needs JavaScript to show your badges. Please ask a grown-up to turn it on in this browser.</p></noscript>
+      <ul class="badge-list" id="badges"></ul>
+    </section>
+
+    <section class="wrap start-again" aria-labelledby="reset-title">
+      <h2 id="reset-title">Start again</h2>
+      <p>This is useful when someone new wants to use this device. Ask a grown-up first.</p>
+      <div class="button-row">
+        <button class="button" id="reset" type="button">Remove everything</button>
+      </div>
+      <p class="message" id="reset-message" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>No sign-up and no ads. Your stars stay on this device.</p>
+      <a href="parents.html">Parents and teachers</a>
+    </div>
+  </footer>
+</body>
+</html>
