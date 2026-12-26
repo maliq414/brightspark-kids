@@ -1,0 +1,391 @@
+/*
+  friends.css: the moving characters, the scene on the Stories page, and the row
+  with the music and movement buttons. The drawings are in js/friends.js.
+*/
+
+/* ---------- Music and movement buttons ---------- */
+
+.play-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+}
+
+.play-bar button {
+  min-height: 48px;
+  padding: 0.25rem 0.9rem;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--sky);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.play-bar button:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Characters ---------- */
+
+.friend {
+  display: block;
+}
+
+.friend svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible; /* a waving arm may reach outside the drawing */
+}
+
+/* A pale circle keeps every character easy to see on the coloured bands */
+.band-friend {
+  float: right;
+  width: 6rem;
+  margin: 0 0 0.5rem 0.75rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--sky);
+}
+
+.page-band .wrap {
+  display: flow-root; /* makes the band tall enough for its character */
+}
+
+.page-band .star-total {
+  display: flex;
+}
+
+.star-total .band-friend {
+  flex: none;
+  float: none;
+  margin: 0 0 0 auto;
+}
+
+/* Small phones: the big star and a character together leave no room for words */
+@media (max-width: 559.98px) {
+  .star-total .big-star {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .band-friend {
+    width: 10rem;
+    padding: 0.9rem;
+  }
+}
+
+/* The butterfly beside the spark on Home */
+.hero-friends {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.hero-friends .friend {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22%;
+}
+
+/* ---------- The scene on the Stories page ---------- */
+
+.story-scene {
+  --size: clamp(4.5rem, 22vw, 8rem);
+  position: relative;
+  height: calc(var(--size) * 2.3);
+  overflow: hidden;
+  border-bottom: var(--border);
+  background: linear-gradient(#bfe6ee, #fff3d6);
+}
+
+.scene-land {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 48%;
+}
+
+.scene-sun {
+  position: absolute;
+  right: 8%;
+  top: 8%;
+  width: calc(var(--size) * 0.6);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mango);
+}
+
+.story-scene .friend {
+  position: absolute;
+  bottom: 13%;
+  width: var(--size);
+}
+
+.story-scene .scene-bean {
+  left: 4%;
+}
+
+.story-scene .scene-goat {
+  left: 31%;
+}
+
+.story-scene .scene-drum {
+  right: 5%;
+}
+
+/* These rows are as wide as the page, so moving one by 50% is half the page */
+.scene-row {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-row .friend {
+  left: 50%;
+}
+
+.scene-walk .friend {
+  bottom: 1%;
+}
+
+.scene-fly .friend {
+  top: 3%;
+  bottom: auto;
+}
+
+.scene-flutter .friend {
+  left: 22%;
+  top: 20%;
+  bottom: auto;
+  width: calc(var(--size) * 0.45);
+}
+
+/* ---------- Characters in the story reader ---------- */
+
+.story-picture .friend {
+  width: 84%;
+}
+
+.reader-top .story-picture {
+  width: 8rem;
+  height: 8rem;
+}
+
+.finish-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.finish-row .friend {
+  width: 7rem;
+}
+
+/* ---------- Movement ---------- */
+
+/*
+  Only for people whose device has not asked for less movement. Everything uses
+  transform, which moves a picture without the browser having to lay out the page again.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .friend [class^="f-"],
+  .hero-spark [class^="f-"] {
+    transform-box: fill-box; /* turn around the part itself, not the whole drawing */
+    transform-origin: 50% 50%;
+  }
+
+  .f-eyes {
+    animation: blink 4.5s infinite;
+  }
+
+  .f-bob {
+    animation: bob 1.8s ease-in-out infinite;
+  }
+
+  .friend .f-nod {
+    transform-origin: 50% 100%;
+    animation: nod 3.2s ease-in-out infinite;
+  }
+
+  .friend .f-sway {
+    transform-origin: 50% 100%;
+    animation: nod 2.8s ease-in-out infinite;
+  }
+
+  .friend .f-step {
+    transform-origin: 50% 0;
+    animation: step 1.4s ease-in-out infinite alternate;
+  }
+
+  .friend .f-other {
+    animation-direction: alternate-reverse;
+  }
+
+  .friend .f-wave,
+  .hero-spark .f-wave {
+    transform-origin: 100% 100%;
+    animation: wave 1.6s ease-in-out infinite;
+  }
+
+  .friend .f-beat {
+    transform-origin: 0 100%;
+    animation: wave 0.9s ease-in-out infinite;
+  }
+
+  .friend .f-wing {
+    transform-origin: 90% 5%;
+    animation: wing 0.9s ease-in-out infinite;
+  }
+
+  .friend .f-tail {
+    transform-origin: 100% 50%;
+    animation: flap 1.1s ease-in-out infinite;
+  }
+
+  .f-flap {
+    animation: flap 0.8s ease-in-out infinite;
+  }
+
+  .friend .f-ear {
+    transform-origin: 100% 50%;
+    animation: ear 3.2s ease-in-out infinite;
+  }
+
+  .friend .f-right {
+    transform-origin: 0 50%;
+    animation-direction: reverse;
+  }
+
+  /* A negative delay starts part of the way through, so nobody waits for them */
+  .scene-walk {
+    animation: cross 44s linear -18s infinite;
+  }
+
+  .scene-fly {
+    animation: cross 19s linear -7s infinite;
+  }
+
+  .scene-flutter,
+  .hero-friends .friend {
+    animation: flutter 9s ease-in-out infinite;
+  }
+
+  .finish-row .friend {
+    animation: hop 0.7s ease-in-out 5;
+  }
+
+  /* On the list, only the scene moves. Too much movement makes choosing hard. */
+  .game-card .friend * {
+    animation: none;
+  }
+}
+
+/* "Pause movement" stops everything, on every page */
+.is-still *,
+.is-still *::before,
+.is-still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* The device has already stopped the movement, so this button would do nothing */
+@media (prefers-reduced-motion: reduce) {
+  #motion-button {
+    display: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-5%);
+  }
+}
+
+@keyframes nod {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes step {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes wave {
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes wing {
+  50% {
+    transform: rotate(38deg);
+  }
+}
+
+@keyframes flap {
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes ear {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* Starts and ends out of sight on each side */
+@keyframes cross {
+  from {
+    transform: translateX(-85%);
+  }
+  to {
+    transform: translateX(55%);
+  }
+}
+
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(5%, 14%) rotate(6deg);
+  }
+  50% {
+    transform: translate(12%, -4%);
+  }
+  75% {
+    transform: translate(4%, -12%) rotate(-6deg);
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-18%);
+  }
+}

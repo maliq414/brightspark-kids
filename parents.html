@@ -10,9 +10,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23ffb92e' stroke='%231e2a5e' stroke-width='2'%3E%3Crect x='8' y='8' width='24' height='24' rx='5'/%3E%3Crect x='8' y='8' width='24' height='24' rx='5' transform='rotate(45 20 20)'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/friends.css">
   <script defer src="js/data.js"></script>
   <script defer src="js/storage.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/friends.js"></script>
+  <script defer src="js/music.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -52,11 +55,17 @@
         </ul>
       </nav>
     </div>
+    <!-- friends.js and music.js show these, because the buttons need JavaScript -->
+    <div class="wrap play-bar" hidden>
+      <button type="button" id="music-button" hidden>Play music</button>
+      <button type="button" id="motion-button">Pause movement</button>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="page-band band-parents">
       <div class="wrap">
+        <div class="friend band-friend" data-friend="bean"></div>
         <h1>Parents and teachers</h1>
         <p><span data-site-name>BrightSpark Kids</span> is for children aged 5 to 12. They learn by doing, and are invited to make something of their own on each visit.</p>
       </div>
@@ -83,12 +92,16 @@
             <dd>Science, nature and general knowledge, with a short explanation for each answer.</dd>
           </div>
           <div>
+            <dt>Market Money</dt>
+            <dd>Adding naira notes to pay an exact price. Older children work out the total first. The prices are made up, and no real money is used.</dd>
+          </div>
+          <div>
             <dt>Create</dt>
             <dd>Drawing, pattern and symmetry, and writing stories.</dd>
           </div>
           <div>
             <dt>Stories</dt>
-            <dd>Reading, understanding and talking about kindness, honesty and patience.</dd>
+            <dd>Reading, understanding and talking about ideas such as kindness, honesty, patience and caring for nature.</dd>
           </div>
         </dl>
         <p>The ages are only a guide. Let a child choose the level that feels comfortable.</p>
@@ -101,8 +114,9 @@
           <li>Ask “How did you work that out?” before you say whether an answer is right.</li>
           <li>Praise trying again. A wrong answer brings a hint, and no lives or points are lost.</li>
           <li>Take turns reading a story aloud, then ask what the child would have done.</li>
+          <li>Once a child has a badge, you can print a certificate from the <a href="progress.html">My stars</a> page. The name is written on the paper by hand, so the site never asks for it.</li>
           <li>Do the activity of the day away from the screen. Most need only paper or things around you.</li>
-        </ul>
+          <li>Music is off until someone presses         </ul>
       </section>
 
       <section aria-labelledby="teachers-title">
@@ -122,6 +136,7 @@
         <ul>
           <li>Stars, finished games and stories, and the dates of finished daily activities</li>
           <li>The chosen age group and the size of the words</li>
+          <li>Whether music is on and movement is paused</li>
           <li>Stories a child writes, including unfinished writing</li>
         </ul>
         <p>This stays in the browser’s own storage. Anyone who uses the same browser can see it. “Remove everything” on the <a href="progress.html">My stars</a> page deletes it. Clearing the browser’s data does too.</p>

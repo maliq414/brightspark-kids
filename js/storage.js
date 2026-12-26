@@ -18,10 +18,12 @@
       stars: 0,
       dailyDone: [], // dates of finished daily activities, such as "2026-01-31"
       level: "", // the last age group chosen in Learn
-      gamesDone: { maths: 0, words: 0, memory: 0, quiz: 0 }, // finished rounds
+      gamesDone: { maths: 0, words: 0, memory: 0, quiz: 0, market: 0 }, // finished rounds
       made: { drawing: 0, pattern: 0, story: 0 }, // finished creations
       storiesRead: [], // ids of finished stories from the Stories page
       textSize: "", // the size chosen in the story reader
+      music: false, // true if the child turned the music on
+      still: false, // true if the child paused the moving characters
       stories: [], // saved writing: { id, starter, text }
       storyDraft: { starter: "", text: "", editing: "" } // unfinished writing
     };
@@ -51,6 +53,8 @@
     }
     if (typeof saved.level === "string") clean.level = saved.level;
     if (typeof saved.textSize === "string") clean.textSize = saved.textSize;
+    clean.music = saved.music === true;
+    clean.still = saved.still === true;
     if (Array.isArray(saved.storiesRead)) {
       clean.storiesRead = saved.storiesRead.filter((id) => typeof id === "string");
     }
@@ -129,6 +133,18 @@
     });
   }
 
+  function setMusic(on) {
+    update((progress) => {
+      progress.music = on;
+    });
+  }
+
+  function setStill(still) {
+    update((progress) => {
+      progress.still = still;
+    });
+  }
+
   // Reading a story again earns a star, but it is only listed once.
   function finishStory(id) {
     update((progress) => {
@@ -184,6 +200,8 @@
     setLevel,
     finishGame,
     setTextSize,
+    setMusic,
+    setStill,
     finishStory,
     finishCreation,
     saveStory,

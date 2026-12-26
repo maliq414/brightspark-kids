@@ -8,6 +8,7 @@
 
   const { data, storage } = BrightSpark;
   const { el, radioChoices, makeQuestion } = BrightSpark.ui;
+  const { friends, music } = BrightSpark;
 
   const get = (selector) => document.querySelector(selector);
   const menu = get("#story-menu");
@@ -29,7 +30,7 @@
         el(
           "li",
           { className: "game-card" },
-          el("span", { className: "story-picture", ariaHidden: "true" }, story.picture),
+          el("span", { className: "story-picture" }, friends.make(story.friend, story.picture)),
           el(
             "div",
             {},
@@ -69,6 +70,67 @@
     [...words.children].forEach((paragraph, i) => {
       paragraph.classList.toggle("is-spoken", i === index);
     });
+    if (index === -1) lightUp("is-sentence", null);
+  }
+
+  // Splits after . ! or ? (and any closing quote mark), keeping every word.
+  function splitSentences(text) {
+    return text.match(/[^.!?]+[.!?]*[”’]*\s*/g) || [text];
+  }
+
+  /*
+    Puts every sentence in its own span, and every word in a smaller span inside it.
+    The story looks the same, but now one word at a time can light up.
+  */
+  function storyParagraph(text) {
+    const sentences = splitSentences(text).map((sentence) =>
+      el(
+        "span",
+        { className: "sentence" },
+        // Odd places in this list are the spaces between the words.
+        ...sentence.split(/(\s+)/).map((part, i) =>
+          i % 2 === 0 && part !== "" ? el("span", { className: "word" }, part) : part
+        )
+      )
+    );
+    return el("p", {}, ...sentences);
+  }
+
+  // Moves a highlight to one element, or removes it if there is none.
+  function lightUp(className, element) {
+    words.querySelectorAll("." + className).forEach((old) => old.classList.remove(className));
+    if (className === "is-sentence") lightUp("is-word", null);
+    if (element) element.classList.add(className);
+  }
+
+  /*
+    The voice says how many letters into the sentence it is. This counts along
+    the words to find the one that starts at, or just before, that place.
+  */
+  function findWord(sentence, letters) {
+    let start = 0;
+    let found = null;
+    sentence.childNodes.forEach((part) => {
+      if (start <= letters && part.nodeType === Node.ELEMENT_NODE) found = part;
+      start += part.textContent.length;
+    });
+    return found;
+  }
+
+  function isOnScreen(element) {
+    const box = element.getBoundingClientRect();
+    return box.bottom > 0 && box.top < window.innerHeight;
+  }
+
+  // Lights up a sentence, and keeps it in view unless the child has scrolled away.
+  function showSentence(sentence) {
+    const before = words.querySelector(".is-sentence");
+    const following = !before || isOnScreen(before);
+    lightUp("is-sentence", sentence);
+    const box = sentence.getBoundingClientRect();
+    if (following && before && (box.bottom > window.innerHeight || box.top < 0)) {
+      sentence.scrollIntoView({ block: "center" });
+    }
   }
 
   function stopReading() {
@@ -76,6 +138,7 @@
     reading += 1;
     isReading = false;
     window.speechSynthesis.cancel();
+    music.setReading(false);
     readButton.textContent = "Read to me";
     markParagraph(-1);
   }
@@ -84,15 +147,16 @@
     stopReading();
     const thisReading = reading;
     const voice = chooseVoice();
-    const sentences = [];
-    [current.title + ".", ...current.paragraphs].forEach((text, i) => {
-      // Split after . ! or ? (and any closing quote mark), keeping every word.
-      (text.match(/[^.!?]+[.!?]*[”’]*\s*/g) || [text]).forEach((sentence) => {
-        sentences.push({ sentence, paragraph: i - 1 });
+    // The title comes first. It is not part of the text, so it has no place to light up.
+    const sentences = [{ text: current.title + ".", paragraph: -1, place: null }];
+    [...words.children].forEach((paragraph, i) => {
+      [...paragraph.children].forEach((place) => {
+        sentences.push({ text: place.textContent, paragraph: i, place });
       });
     });
 
     isReading = true;
+    music.setReading(true); // the tune waits, so every word is clear
     readButton.textContent = "Stop reading";
     readMessage.textContent = "";
 
@@ -102,9 +166,15 @@
         stopReading();
         return;
       }
-      const { sentence, paragraph } = sentences[index];
+      const { text, paragraph, place } = sentences[index];
       markParagraph(paragraph);
-      spoken = new SpeechSynthesisUtterance(sentence);
+      if (place) showSentence(place);
+      spoken = new SpeechSynthesisUtterance(text);
+      // Not every voice reports its words. Without this, the whole sentence stays lit.
+      spoken.onboundary = (event) => {
+        if (thisReading !== reading || !place || event.name === "sentence") return;
+        lightUp("is-word", findWord(place, event.charIndex));
+      };
       spoken.lang = voice ? voice.lang : "en";
       if (voice) spoken.voice = voice;
       spoken.rate = 0.9; // a little slower, so children can follow the words
@@ -126,8 +196,8 @@
     readMessage.textContent = "";
     ending.replaceChildren();
     get("#reader-title").textContent = story.title;
-    get("#reader-picture").textContent = story.picture;
-    words.replaceChildren(...story.paragraphs.map((text) => el("p", {}, text)));
+    get("#reader-picture").replaceChildren(friends.make(story.friend, story.picture));
+    words.replaceChildren(...story.paragraphs.map(storyParagraph));
 
     let left = story.questions.length;
     questions.replaceChildren(
@@ -156,7 +226,12 @@
       stopReading();
       const heading = el("h3", { className: "step-heading", tabIndex: -1 }, "You finished! You earned 1 star.");
       ending.replaceChildren(
-        el("p", { className: "finish-star", ariaHidden: "true" }, "★"),
+        el(
+          "div",
+          { className: "finish-row" },
+          el("p", { className: "finish-star", ariaHidden: "true" }, "★"),
+          story.friend ? friends.make(story.friend, story.picture) : ""
+        ),
         heading,
         el("p", {}, el("strong", {}, "To remember: "), story.lesson),
         el("p", {}, el("strong", {}, "Now make your own: "), story.makeYourOwn),

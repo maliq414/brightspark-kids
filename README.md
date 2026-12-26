@@ -19,22 +19,25 @@ Stars are saved separately for each way of opening the site, so the two will sho
 | File | What it does |
 |---|---|
 | `index.html` | Home and the activity of the day |
-| `learn.html` | Maths Quest, Word Builder, Memory Match and Quick Quiz |
+| `learn.html` | Maths Quest, Word Builder, Memory Match, Quick Quiz and Market Money |
 | `create.html` | Draw, Pattern Maker and Story Starter |
 | `stories.html` | Story reader with questions |
-| `progress.html` | Stars, badges and reset |
+| `progress.html` | Stars, badges, the certificate to print and reset |
 | `parents.html` | Information for parents and teachers |
 | `css/style.css` | Colours, layout, buttons and other shared parts |
 | `css/pages.css` | Styles for one page at a time |
+| `css/friends.css` | The moving characters and the Stories scene |
 | `js/data.js` | **All the content: questions, words, stories, badges and more** |
 | `js/storage.js` | Saves, loads and resets progress |
 | `js/main.js` | Menu, star counter and code shared by the other scripts |
-| `js/games.js` | The four learning games |
+| `js/friends.js` | The character drawings and **Pause movement** |
+| `js/music.js` | The tune and **Play music** |
+| `js/games.js` | The five learning games |
 | `js/studio.js` | The three creative tools |
 | `js/stories.js` | Story reader and "Read to me" |
 | `js/progress.js` | The My stars page |
 
-Each page loads `data.js`, `storage.js` and `main.js` in that order, then its own script. Keep that order, because each file uses the ones before it.
+Each page loads `data.js`, `storage.js`, `main.js`, `friends.js` and `music.js` in that order, then its own script. Keep that order, because each file uses the ones before it.
 
 ## Before you share the site
 
@@ -87,6 +90,7 @@ Find `stories:` and paste this at the top of the list:
   id: "lost-kite",
   title: "Efe and the Lost Kite",
   picture: "🪁",
+  friend: "butterfly",
   about: "The wind has taken something special.",
   paragraphs: [
     "Efe’s kite flew over the wall and out of sight.",
@@ -122,6 +126,18 @@ Find `stories:` and paste this at the top of the list:
 
 The `id` must be different for every story. Use small letters and hyphens only.
 
+`friend` is the moving character. Choose `tortoise`, `parrot`, `drum`, `goat`, `bean`, `butterfly`, `hen` or `fish`. If you leave the line out, the emoji in `picture` shows instead.
+
+### Add something to the market stalls
+
+Find `market:` and add a line under `things:`
+
+```js
+{ one: "a melon", many: "melons", picture: "🍈" },
+```
+
+The game chooses the price.
+
 ### Add a badge
 
 Find `badges:` and add a line:
@@ -136,7 +152,7 @@ Find `badges:` and add a line:
 |---|---|
 | `stars` | All stars |
 | `daily` | Days with a finished daily activity |
-| `maths`, `words`, `memory`, `quiz` | Finished rounds of that game |
+| `maths`, `words`, `memory`, `quiz`, `market` | Finished rounds of that game |
 | `drawing`, `pattern` | Saved pictures or patterns |
 | `art` | Saved pictures and patterns together |
 | `story` | Stories the child has written and saved |
@@ -151,6 +167,12 @@ Find `activities:` and copy one of the items. One activity shows each day, then 
 - **Name:** change `siteName` at the top of `js/data.js`. The same name is also written in each HTML file, for browsers with JavaScript turned off. Use Find and Replace there too.
 - **Colours:** change the values at the top of `css/style.css`. Keep text easy to read, with a contrast of at least 4.5 to 1.
 
+## Music and movement
+
+- Music starts only when someone presses **Play music**. If it was left on, it starts again on the next page after one tap, because browsers do not allow sound before that.
+- To change the loudness, find `VOLUME` in `js/music.js`. To change the tune, edit the notes in `MELODY`.
+- The characters do not move if the device is set to reduce motion.
+
 ## How saving works
 
 - Progress is kept in the browser's `localStorage`, on that device only.
@@ -162,5 +184,7 @@ Find `activities:` and copy one of the items. One activity shows each day, then 
 
 - Drawings and patterns are lost when the page closes, unless the child saves them.
 - "Read to me" prefers voices stored on the device, because they work offline. Some names may sound wrong. Microsoft Edge also offers Nigerian English voices, but they need the internet, and the story's words are sent to Microsoft. To prefer them, find `chooseVoice` in `js/stories.js` and change `voice.localService ? 10 : 0` to `voice.localService ? 1 : 0`.
+- As "Read to me" speaks, each word lights up. Some voices do not report their words, and then the whole sentence lights up instead.
+- After the first badge, printing the My stars page prints only the certificate.
 - Emoji look different on each device, and older phones may not show the newest ones.
 - Naira prices are made up to give easy sums.

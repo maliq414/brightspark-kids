@@ -575,6 +575,74 @@
   }
 }
 
+/* Market Money */
+
+.market-table,
+.wallet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.market-table {
+  min-height: 5.5rem;
+  align-content: flex-start;
+  padding: 0.75rem;
+  border: 3px dashed var(--indigo-soft);
+  border-radius: var(--radius);
+  background: var(--sky);
+}
+
+/* Every note shows its number, so the colours are only an extra help */
+.note {
+  min-width: 5rem;
+  min-height: 3.25rem;
+  display: inline-grid;
+  place-items: center;
+  padding: 0.25rem 0.6rem;
+  border: var(--border);
+  border-radius: 0.5rem;
+  background: var(--white);
+  box-shadow: inset 0 0 0 4px var(--white); /* a pale edge, like printed paper */
+  color: var(--indigo);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+button.note {
+  cursor: pointer;
+}
+
+button.note:hover {
+  text-decoration: underline;
+}
+
+.note[data-value="10"],
+.note[data-value="100"] {
+  background: #ffd98a;
+}
+
+.note[data-value="20"],
+.note[data-value="200"] {
+  background: #bfe8cf;
+}
+
+.note[data-value="50"],
+.note[data-value="500"] {
+  background: #c9defa;
+}
+
+.note[data-value="1000"] {
+  background: #f6cdbf;
+}
+
+button.note[aria-disabled="true"] {
+  border-style: dashed;
+  background: var(--white);
+  text-decoration: none;
+  cursor: default;
+}
+
 /* ---------- Create: choosing a tool ---------- */
 
 .tool-nav {
@@ -934,6 +1002,22 @@
   background: var(--white);
 }
 
+/* The sentence being read is pale yellow */
+.is-sentence {
+  background: #ffedc2;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The word being read is brighter and underlined, so it does not depend on colour alone.
+   The outline makes it look bigger without pushing the other words along. */
+.is-word {
+  outline: 3px solid var(--mango);
+  background: var(--mango);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
 .reader-after {
   width: 100%;
   display: grid;
@@ -1041,6 +1125,91 @@
 
 .is-earned .badge-state {
   color: var(--green);
+}
+
+/* The certificate, on the page and on paper */
+
+.certificate-section {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  padding-bottom: 2.75rem;
+}
+
+.certificate {
+  width: 100%;
+  max-width: 48rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding: 1.5rem 1rem;
+  border: 10px double var(--zobo);
+  border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+}
+
+.certificate .friend {
+  width: 7rem;
+}
+
+.certificate h3 {
+  font-size: clamp(1.7rem, 1.3rem + 2vw, 2.4rem);
+}
+
+/* An empty line to write on with a pen */
+.write-line {
+  width: min(100%, 22rem);
+  height: 2.5rem;
+  border-bottom: 3px solid var(--indigo);
+}
+
+.certificate ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.certificate-date {
+  width: min(100%, 16rem);
+  display: flex;
+  align-items: end;
+  gap: 0.6rem;
+}
+
+/*
+  On paper, only the certificate is shown. progress.js adds "can-print" once there
+  is a badge to show. Until then, the page prints as normal.
+*/
+@media print {
+  .can-print,
+  .can-print main {
+    display: block;
+    min-height: 0;
+    background: var(--white);
+  }
+
+  .can-print > :not(main),
+  .can-print main > :not(.certificate-section),
+  .can-print .certificate-section > :not(.certificate) {
+    display: none !important;
+  }
+
+  .can-print .certificate-section {
+    max-width: none;
+    display: block;
+    padding: 0;
+  }
+
+  .certificate {
+    max-width: none;
+    break-inside: avoid;
+  }
 }
 
 .start-again {

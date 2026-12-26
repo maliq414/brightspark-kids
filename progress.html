@@ -10,9 +10,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23ffb92e' stroke='%231e2a5e' stroke-width='2'%3E%3Crect x='8' y='8' width='24' height='24' rx='5'/%3E%3Crect x='8' y='8' width='24' height='24' rx='5' transform='rotate(45 20 20)'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/friends.css">
   <script defer src="js/data.js"></script>
   <script defer src="js/storage.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/friends.js"></script>
+  <script defer src="js/music.js"></script>
   <script defer src="js/progress.js"></script>
 </head>
 <body>
@@ -53,6 +56,11 @@
         </ul>
       </nav>
     </div>
+    <!-- friends.js and music.js show these, because the buttons need JavaScript -->
+    <div class="wrap play-bar" hidden>
+      <button type="button" id="music-button" hidden>Play music</button>
+      <button type="button" id="motion-button">Pause movement</button>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
@@ -63,6 +71,7 @@
           <h1>My stars: <span data-star-count>0</span></h1>
           <p id="star-cheer">You earn a star each time you finish something.</p>
         </div>
+        <div class="friend band-friend" data-friend="drum"></div>
       </div>
     </section>
 
@@ -73,6 +82,21 @@
       <ul class="badge-list" id="badges"></ul>
     </section>
 
+    <section class="wrap certificate-section" aria-labelledby="certificate-title">
+      <h2 id="certificate-title">My certificate</h2>
+      <p id="certificate-note"></p>
+      <div class="certificate" id="certificate" hidden>
+        <div class="friend" data-friend="drum"></div>
+        <h3>Certificate of bright ideas</h3>
+        <p>This certificate belongs to</p>
+        <div class="write-line"><span class="visually-hidden">Empty line for writing your name on paper</span></div>
+        <p>who <span id="certificate-words"></span></p>
+        <ul id="certificate-badges"></ul>
+        <p><strong data-site-name>BrightSpark Kids</strong></p>
+        <p class="certificate-date">Date <span class="write-line"></span></p>
+      </div>
+      <button class="button button-main" id="print" type="button" hidden>Print my certificate</button>
+    </section>
     <section class="wrap start-again" aria-labelledby="reset-title">
       <h2 id="reset-title">Start again</h2>
       <p>This is useful when someone new wants to use this device. Ask a grown-up first.</p>

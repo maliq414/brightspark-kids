@@ -10,9 +10,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%23ffb92e' stroke='%231e2a5e' stroke-width='2'%3E%3Crect x='8' y='8' width='24' height='24' rx='5'/%3E%3Crect x='8' y='8' width='24' height='24' rx='5' transform='rotate(45 20 20)'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/friends.css">
   <script defer src="js/data.js"></script>
   <script defer src="js/storage.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/friends.js"></script>
+  <script defer src="js/music.js"></script>
   <script defer src="js/stories.js"></script>
 </head>
 <body>
@@ -53,6 +56,11 @@
         </ul>
       </nav>
     </div>
+    <!-- friends.js and music.js show these, because the buttons need JavaScript -->
+    <div class="wrap play-bar" hidden>
+      <button type="button" id="music-button" hidden>Play music</button>
+      <button type="button" id="motion-button">Pause movement</button>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
@@ -64,6 +72,21 @@
           <p>Choose a story. Read it yourself, or share it with someone.</p>
         </div>
       </section>
+      <!-- The characters from the stories. This is decoration, so screen readers skip it. -->
+      <div class="story-scene" aria-hidden="true">
+        <div class="scene-sun"></div>
+        <svg class="scene-land" viewBox="0 0 400 100" preserveAspectRatio="none">
+          <path d="M0 40 Q70 -10 150 34 T300 22 T400 36 V100 H0 Z" fill="#8fcf9f"/>
+          <path d="M0 62 Q110 34 220 60 T400 56 V100 H0 Z" fill="#4fa36f"/>
+          <path d="M0 88 Q200 78 400 88 V100 H0 Z" fill="#e2b36f"/>
+        </svg>
+        <div class="friend scene-bean" data-friend="bean"></div>
+        <div class="friend scene-goat" data-friend="goat"></div>
+        <div class="friend scene-drum" data-friend="drum"></div>
+        <div class="scene-row scene-flutter"><div class="friend" data-friend="butterfly"></div></div>
+        <div class="scene-row scene-fly"><div class="friend" data-friend="parrot"></div></div>
+        <div class="scene-row scene-walk"><div class="friend" data-friend="tortoise"></div></div>
+      </div>
       <section class="wrap section" aria-labelledby="stories-title">
         <h2 id="stories-title">Pick a story</h2>
         <noscript><p>The stories need JavaScript. Please ask a grown-up to turn it on in this browser.</p></noscript>

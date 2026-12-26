@@ -1,5 +1,5 @@
 /*
-  games.js: the four learning games on learn.html.
+  games.js: the five learning games on learn.html.
 
   How it fits together:
   - The address decides what is showing: learn.html#maths opens Maths Quest.
@@ -26,6 +26,8 @@
 
   const QUESTIONS_PER_ROUND = 5;
   const WORDS_PER_ROUND = 4;
+  const STALLS_PER_ROUND = 4;
+  const MOST_NOTES = 20; // enough to pay any price, even with small notes
 
   let level = data.levels[0].id;
   let currentGame = null;
@@ -562,9 +564,138 @@
     stage.append(stepHeading(data.memoryInstructions[level]), board);
   }
 
+  // ---------- Market Money ----------
+
+  /*
+    Makes one thing to pay for. Ages 5-7 buy one thing, ages 8-9 buy two,
+    and ages 10-12 buy several of one thing and one of another.
+    Every price is made from the smallest note, so there is always a way to pay exactly.
+    "sum" shows how to work out the total. It is empty when there is only one price.
+  */
+  function makeStall(forLevel) {
+    const [first, second] = shuffle(data.market.things);
+    if (forLevel === "5-7") {
+      const total = randomInt(2, 10) * 10;
+      const thing = first.one[0].toUpperCase() + first.one.slice(1);
+      return { text: `${thing} costs ${naira(total)}. Pay for it.`, picture: first.picture, total, sum: "" };
+    }
+
+    const count = forLevel === "8-9" ? 1 : randomInt(2, 5);
+    const priceA = randomInt(2, 9) * 50;
+    const priceB = randomInt(2, 9) * 50;
+    const total = count * priceA + priceB;
+    const start = count === 1
+      ? `${first.one} for ${naira(priceA)}`
+      : `${count} ${first.many} for ${naira(priceA)} each`;
+    return {
+      text: `You buy ${start} and ${second.one} for ${naira(priceB)}. Pay for everything.`,
+      picture: first.picture.repeat(count) + " + " + second.picture,
+      total,
+      sum: count === 1
+        ? `${naira(priceA)} + ${naira(priceB)} = ${naira(total)}.`
+        : `${count} × ${naira(priceA)} = ${naira(count * priceA)}, then add ${naira(priceB)} to make ${naira(total)}.`
+    };
+  }
+
+  function playMarket() {
+    // The text is the key, so the same question cannot come up twice in a round.
+    const round = new Map();
+    while (round.size < STALLS_PER_ROUND) {
+      const stall = makeStall(level);
+      round.set(stall.text, stall);
+    }
+    runSteps("market", [...round.values()], drawStall);
+  }
+
+  function drawStall({ text, picture, total, sum }, solved) {
+    const paid = []; // the notes on the table, in the order they were put down
+    let tries = 0;
+    let finished = false;
+
+    const paidTotal = () => paid.reduce((soFar, value) => soFar + value, 0);
+    const soFar = () => `On the table: ${naira(paidTotal())}.`;
+
+    function note(tag, value, properties) {
+      const paper = el(tag, { className: "note", ...properties }, naira(value));
+      paper.dataset.value = value;
+      return paper;
+    }
+
+    const table = el("div", { className: "market-table" });
+    table.setAttribute("role", "img");
+    const wallet = data.market.notes[level].map((value) => {
+      const button = note("button", value, { type: "button" });
+      button.setAttribute("aria-label", `Put down ${naira(value)}`);
+      button.addEventListener("click", () => putDown(value));
+      return button;
+    });
+    const back = el("button", { className: "button", type: "button" }, "Take back a note");
+    const pay = el("button", { className: "button button-main", type: "button" }, "Pay");
+
+    function refresh() {
+      table.replaceChildren(...paid.map((value) => note("span", value)));
+      table.setAttribute(
+        "aria-label",
+        paid.length ? "Notes on the table: " + paid.map(naira).join(", ") : "The table is empty"
+      );
+      back.setAttribute("aria-disabled", String(finished || paid.length === 0));
+      [...wallet, pay].forEach((button) => button.setAttribute("aria-disabled", String(finished)));
+    }
+
+    function putDown(value) {
+      if (finished) return;
+      if (paid.length === MOST_NOTES) {
+        say("The table is full. Take back some notes and try bigger ones.");
+        return;
+      }
+      paid.push(value);
+      refresh();
+      say(soFar());
+    }
+
+    back.addEventListener("click", () => {
+      if (finished || paid.length === 0) return;
+      const value = paid.pop();
+      refresh();
+      say(`You took back ${naira(value)}. ${soFar()}`);
+    });
+
+    pay.addEventListener("click", () => {
+      if (finished) return;
+      if (paid.length === 0) {
+        say("The table is empty. Tap a note to put it down.");
+        return;
+      }
+      tries += 1;
+      if (paidTotal() !== total) {
+        const size = paidTotal() < total
+          ? "That is not enough yet. Put down some more."
+          : "That is too much. Take back a note, then try again.";
+        // The second time, show how to work it out, so nobody stays stuck.
+        const help = tries > 1 && sum ? ` To find the price: ${sum}` : "";
+        say(`${pick(ENCOURAGE)} ${soFar()} ${size}${help}`);
+        return;
+      }
+      finished = true;
+      refresh();
+      const praise = tries > 1 ? "You kept trying and got it!" : pick(PRAISE);
+      solved(`${praise} You paid exactly ${naira(total)}. ${sum}`.trim());
+    });
+
+    stage.append(
+      stepHeading(text),
+      el("p", { className: "question-picture", ariaHidden: "true" }, picture),
+      table,
+      el("p", {}, "Tap the notes to put them on the table:"),
+      el("div", { className: "wallet" }, ...wallet),
+      el("div", { className: "button-row" }, pay, back)
+    );
+    refresh();
+  }
+
   // ---------- Opening and closing games ----------
 
-  const GAMES = { maths: playMaths, words: playWords, memory: playMemory, quiz: playQuiz };
+  const GAMES = { maths: playMaths, words: playWords, memory: playMemory, quiz: playQuiz, market: playMarket };
 
   function showGameFromAddress() {
     const name = window.location.hash.slice(1);
@@ -606,6 +737,7 @@
   showGameFromAddress();
   window.addEventListener("hashchange", showGameFromAddress);
 
-  // Shared so the maths can be checked from the browser console.
+  // Shared so the sums can be checked from the browser console.
   BrightSpark.makeMathsRound = makeMathsRound;
+  BrightSpark.makeStall = makeStall;
 })();
